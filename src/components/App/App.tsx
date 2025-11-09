@@ -1,14 +1,17 @@
 import { useState } from "react";
-import CafeInfo from "../Cafelnfo/CafeInfo";
+import CafeInfo from "../CafeInfo/CafeInfo";
 import VoteOptions from "../VoteOptions/VoteOptions";
 import VoteStats from "../VoteStats/VoteStats";
 import Notification from "../Notification/Notification";
-import { Votes, VoteType } from "../../types/votes";
+import type { Votes, VoteType } from "../../types/votes";
 import css from "./App.module.css";
-console.log("hghjkop;");
-
+const INITIAL_VOTES: Votes = {
+  good: 0,
+  neutral: 0,
+  bad: 0,
+};
 const App = () => {
-  const [votes, setVotes] = useState<Votes>({ good: 0, neutral: 0, bad: 0 });
+  const [votes, setVotes] = useState<Votes>(INITIAL_VOTES);
 
   const handleVote = (type: VoteType) => {
     setVotes((prev) => ({ ...prev, [type]: prev[type] + 1 }));

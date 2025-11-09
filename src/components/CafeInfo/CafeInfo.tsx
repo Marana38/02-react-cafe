@@ -1,4 +1,4 @@
-import css from "./Cafelnfo.module.css";
+import css from "./CafeInfo.module.css";
 const CafeInfo = () => (
   <div className={css.container}>
     <h1 className={css.title}>Sip Happens Café</h1>
